@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #166534;
+  --color-primary-900: #14532d;
+  
+  --color-earth-50: #fdf8f6;
+  --color-earth-100: #f2e8e5;
+  --color-earth-200: #eaddd7;
+  --color-earth-300: #e0cec7;
+  --color-earth-400: #d2bab0;
+  --color-earth-500: #a18072;
+  --color-earth-600: #977669;
+  --color-earth-700: #846358;
+  --color-earth-800: #43302b;
+  --color-earth-900: #2c1e1a;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 14.3% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+    --primary: 142.1 76.2% 36.3%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 60 4.8% 95.9%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --accent: 60 4.8% 95.9%;
+    --accent-foreground: 24 9.8% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 142.1 76.2% 36.3%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 20 14.3% 4.1%;
+    --foreground: 60 9.1% 97.8%;
+    --card: 20 14.3% 4.1%;
+    --card-foreground: 60 9.1% 97.8%;
+    --popover: 20 14.3% 4.1%;
+    --popover-foreground: 60 9.1% 97.8%;
+    --primary: 142.1 70.6% 45.3%;
+    --primary-foreground: 144.9 80.4% 10%;
+    --secondary: 12 6.5% 15.1%;
+    --secondary-foreground: 60 9.1% 97.8%;
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.4% 63.9%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 60 9.1% 97.8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --border: 12 6.5% 15.1%;
+    --input: 12 6.5% 15.1%;
+    --ring: 142.1 76.2% 36.3%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* ===== Vatica Creeper Hero Animations ===== */
+
+/* Floating card */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(1.5deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+.animate-float-gentle {
+  animation: float-gentle 3.6s ease-in-out infinite;
+}
+
+/* Hanging leaf branch sway */
+@keyframes sway-gentle {
+  0%, 100% { transform: rotate(0deg) skewX(0deg); }
+  33% { transform: rotate(2.2deg) skewX(0.5deg); }
+  66% { transform: rotate(-1.4deg) skewX(-0.3deg); }
+}
+@keyframes sway-slow {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(1.6deg); }
+  80% { transform: rotate(-1.8deg); }
+}
+@keyframes sway-fast {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+.animate-sway-gentle {
+  animation: sway-gentle 5.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+.animate-sway-slow {
+  animation: sway-slow 7.8s ease-in-out infinite;
+  transform-origin: top center;
+}
+.animate-sway-fast {
+  animation: sway-fast 3.6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Leaf pulse/shimmer on hover */
+@keyframes leaf-shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+
+/* Vine draw animation */
+.creeper-vine,
+.creeper-claw,
+.tendril-vine {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.creeper-vine.active,
+.creeper-claw.active,
+.tendril-vine.active {
+  stroke-dashoffset: 0;
+}
+
+/* Push vine: slow graceful draw */
+.creeper-vine-push {
+  transition-duration: 1450ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.creeper-vine-hook {
+  transition-delay: 200ms;
+  transition-duration: 700ms;
+}
+
+/* Grab vine: quick snap */
+.creeper-vine-grab {
+  transition-duration: 680ms;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Pull-in: vine reverses */
+.creeper-vine.reverse {
+  transition-duration: 1150ms;
+  transition-timing-function: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* Claw tighten */
+.creeper-claw {
+  transition-delay: 300ms;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.creeper-claw.top.active {
+  animation: claw-tighten-top 800ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.creeper-claw.bottom.active {
+  animation: claw-tighten-bottom 800ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes claw-tighten-top {
+  0%, 50% { transform: translateY(-10px) rotate(-12deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes claw-tighten-bottom {
+  0%, 50% { transform: translateY(10px) rotate(12deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Semicircle photo card entrance from bottom-left */
+@keyframes arc-push-out {
+  0% {
+    transform: translate(-260px, 120px) scale(0.3) rotate(-20deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+@keyframes arc-pull-in {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(1.5deg);
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-260px, 120px) scale(0.3) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Tendril leaves that appear on vine */
+@keyframes leaf-pop {
+  0% { transform: scale(0) rotate(-30deg); }
+  60% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.leaf-pop-in {
+  animation: leaf-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Vine particle dot pulse */
+@keyframes vine-node-pulse {
+  0%, 100% { r: 3; opacity: 0.7; }
+  50% { r: 4.5; opacity: 1; }
+}
